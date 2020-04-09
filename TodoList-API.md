@@ -105,3 +105,9 @@ request example
 }
 ```
 no response body in this request.
+
+---
+
+## TODO
+* deleting projects
+* deleting tasks
