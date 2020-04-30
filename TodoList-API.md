@@ -56,7 +56,8 @@ response example
 [
     {
         "id": 3,
-        "name": "My first project"
+        "name": "My first project",
+        "tasksCount": 10
     }
 ]
 ```
