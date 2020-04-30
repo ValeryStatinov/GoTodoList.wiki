@@ -1,14 +1,53 @@
 ## API docs
 **Domain** - `http://valerystatinov.me/`
 
-Add a header `Token` to every request, or you will get 401 unauthorised response status. Token value can be any string. This token is like authentication and gives you private space. For example, if you send a request to create a project with `Token: 'MyName'` then the created project will be associated with this token. You will be able to receive that project via GET request with `Token: 'MyName'`, but trying to GET it with other `Token` value will result in 403 forbidden status.
+Add a header _**Token**_ to every request (except `/api/login/` or `/api/register/`), or you will get 401 unauthorised response status. _**Token**_ is a string that you get as response from `login` or `register` endpoints.
 
 Every request that has body in json format should also have `'Content-Type': 'application/json'` or `'Content-Type': 'application/json; charset=utf-8'` header.
 
 ---
 
+### Authorization
+#### `/api/login/`
+
+* POST
+
+request example
+```json
+{
+    "login": "Your login",
+    "password": "Your password"
+}
+```
+
+response example
+```json
+{
+    "token": "your.jwt.token"
+}
+```
+
+#### `/api/register/`
+
+* POST
+
+request example
+```json
+{
+    "login": "Your login",
+    "password": "Your password"
+}
+```
+
+response example
+```json
+{
+    "token": "your.jwt.token"
+}
+```
+
 ### Projects
-`/api/projects/`
+#### `/api/projects/`
 
 * GET
 
@@ -41,7 +80,7 @@ response example
 ---
 
 ### Tasks
-`/api/project/<PROJECT_ID>/tasks/` - `PROJECT_ID` is a variable; replace it with int value representing project id you are working with
+#### `/api/projects/<PROJECT_ID>/tasks/` - `PROJECT_ID` is a variable; replace it with int value representing project id you are working with
 
 * GET
 
@@ -88,7 +127,7 @@ response example
 ```
 
 ### Task
-`/api/project/<PROJECT_ID>/tasks/<TASK_ID>/` - `PROJECT_ID` and `TASK_ID` are variables.
+#### `/api/project/<PROJECT_ID>/tasks/<TASK_ID>/` - `PROJECT_ID` and `TASK_ID` are variables.
 
 * <span name="tasksPUT">PUT</span> - use this request to modify (edit) existing task
 
