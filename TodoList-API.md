@@ -1,5 +1,5 @@
 ## API docs
-**Domain** - `http://valerystatinov.me/`
+**Domain** - `http://valerystatinov.com/`
 
 Add a header _**Token**_ to every request (except `/api/login/` or `/api/register/`), or you will get 401 unauthorised response status. _**Token**_ is a string that you get as response from `login` or `register` endpoints.
 
