@@ -1,50 +1,11 @@
 ## API docs
 **Domain** - `http://valerystatinov.com/`
 
-Add a header _**Token**_ to every request (except `/api/login/` or `/api/register/`), or you will get 401 unauthorised response status. _**Token**_ is a string that you get as response from `login` or `register` endpoints.
+Add a header _**Token**_ to every request, or you will get 401 unauthorised response status. _**Token**_ is any string, it represets your user account in database. All projects and tasks will be associated with that string.
 
 Every request that has body in json format should also have `'Content-Type': 'application/json'` or `'Content-Type': 'application/json; charset=utf-8'` header.
 
 ---
-
-### Authorization
-#### `/api/login/`
-
-* POST
-
-request example
-```json
-{
-    "login": "Your login",
-    "password": "Your password"
-}
-```
-
-response example
-```json
-{
-    "token": "your.jwt.token"
-}
-```
-
-#### `/api/register/`
-
-* POST
-
-request example
-```json
-{
-    "login": "Your login",
-    "password": "Your password"
-}
-```
-
-response example
-```json
-{
-    "token": "your.jwt.token"
-}
-```
 
 ### Projects
 #### `/api/projects/`
@@ -104,12 +65,12 @@ response example
     }
 ]
 ```
-API supports new task field - `completed`. You can add "complete task" feature to your project via [this PUT request](#tasksPUT) if you want to.
+API supports new task field - `priority`. You can add feature of sorting tasks by priority if you want.
 
 * POST
 
 request example
-```json
+```офмфыскшзе
 {
     "name": "Hello",
     "description": "world",
@@ -145,9 +106,3 @@ request example
 }
 ```
 no response body in this request.
-
----
-
-## TODO
-* deleting projects
-* deleting tasks
