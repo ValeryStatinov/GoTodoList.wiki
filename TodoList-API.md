@@ -113,7 +113,7 @@ request example
 {
     "name": "Hello",
     "description": "world",
-    "priority": 1
+    "priority": 1 // optional parameter
 }
 ```
 response example
