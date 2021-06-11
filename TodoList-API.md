@@ -89,7 +89,7 @@ response example
 ```
 
 ### Task
-#### `/api/project/<PROJECT_ID>/tasks/<TASK_ID>/` - `PROJECT_ID` and `TASK_ID` are variables.
+#### `/api/projects/<PROJECT_ID>/tasks/<TASK_ID>/` - `PROJECT_ID` and `TASK_ID` are variables.
 
 * <span name="tasksPUT">PUT</span> - use this request to modify (edit) existing task
 
